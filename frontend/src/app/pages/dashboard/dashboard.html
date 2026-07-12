@@ -1,0 +1,64 @@
+<div class="container-fluid">
+    <h2 class="mb-4">
+        Dashboard
+    </h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Usuarios</h5>
+                    <h2>{{totalUsuarios}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Solicitudes</h5>
+                    <h2>{{totalSolicitudes}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Pendientes</h5>
+                    <h2>{{pendientes}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Festivos</h5>
+                    <h2>{{totalFestivos}}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mt-5 shadow-sm">
+        <div class="card-header">
+            Últimas solicitudes
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let s of solicitudes">
+                        <td>{{s.id_usuario}}</td>
+                        <td>{{s.fecha_inicio}}</td>
+                        <td>{{s.fecha_fin}}</td>
+                        <td>{{s.estado}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

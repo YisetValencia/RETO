@@ -1,0 +1,56 @@
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Usuarios</h2>
+        <a routerLink="/usuarios/crear" class="btn btn-primary" *ngIf="sesion.esRRHH()">
+            + Nuevo usuario
+        </a>
+    </div>
+    <div class="alert alert-danger" *ngIf="error">{{error}}</div>
+    <div class="text-muted" *ngIf="cargando">Cargando...</div>
+    <div class="card shadow-sm" *ngIf="!cargando">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Jefe</th>
+                        <th>Fecha ingreso</th>
+                        <th>Estado</th>
+                        <th *ngIf="sesion.esRRHH()"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let u of usuarios">
+                        <td>{{u.nombre}}</td>
+                        <td>{{u.email}}</td>
+                        <td><span class="badge" [ngClass]="claseRol(u.rol)">{{u.rol}}</span></td>
+                        <td>{{nombreJefe(u.id_jefe)}}</td>
+                        <td>{{u.fecha_ingreso}}</td>
+                        <td>
+                            <span class="badge" [ngClass]="u.activo ? 'bg-success' : 'bg-secondary'">
+                                {{u.activo ? 'Activo' : 'Inactivo'}}
+                            </span>
+                        </td>
+                        <td class="text-end" *ngIf="sesion.esRRHH()">
+                            <a [routerLink]="['/usuarios/editar', u.id_usuario]"
+                                class="btn btn-sm btn-outline-primary me-2">
+                                Editar
+                            </a>
+                            <button class="btn btn-sm btn-outline-danger" *ngIf="u.activo"
+                                [disabled]="procesando === u.id_usuario" (click)="desactivar(u)">
+                                Desactivar
+                            </button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="usuarios.length === 0">
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No hay usuarios registrados.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="sidebar d-flex flex-column h-100">
+
+    <h5 class="text-center mt-3">
+        MENÚ
+    </h5>
+
+    <a *ngIf="sesion.esRRHH() || sesion.esJefe()" routerLink="">
+        Dashboard
+    </a>
+
+    <a *ngIf="sesion.esRRHH()" routerLink="/usuarios">
+        Usuarios
+    </a>
+
+    <a routerLink="/solicitudes">
+        Solicitudes
+    </a>
+
+    <a *ngIf="sesion.esRRHH()" routerLink="/festivos">
+        Festivos
+    </a>
+
+</div>

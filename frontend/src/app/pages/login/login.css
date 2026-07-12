@@ -1,0 +1,16 @@
+.login-page {
+    min-height: 100vh;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    border: none;
+    border-radius: 15px;
+}
+
+.list-group-item {
+    cursor: pointer;
+}

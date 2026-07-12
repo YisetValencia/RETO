@@ -1,0 +1,81 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Solicitudes</h3>
+        <button type="button" class="btn btn-primary" (click)="nuevaSolicitud()">
+            Nueva Solicitud
+        </button>
+    </div>
+    <ul class="nav nav-tabs mb-3" *ngIf="puedeVerPorAprobar">
+        <li class="nav-item">
+            <a class="nav-link" [class.active]="vista === 'mias'" (click)="cambiarVista('mias')" style="cursor:pointer">
+                Mis Solicitudes
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" [class.active]="vista === 'por_aprobar'" (click)="cambiarVista('por_aprobar')"
+                style="cursor:pointer">
+                Por Aprobar
+            </a>
+        </li>
+    </ul>
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <div class="text-muted" *ngIf="cargando">Cargando...</div>
+    <div class="card shadow-sm" *ngIf="!cargando">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Tipo</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Días</th>
+                        <th>Estado</th>
+                        <th *ngIf="vista === 'por_aprobar'"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let s of solicitudes">
+                        <td>{{ nombreUsuario(s.id_usuario) }}</td>
+                        <td>{{ s.tipo }}</td>
+                        <td>{{ s.fecha_inicio }}</td>
+                        <td>{{ s.fecha_fin }}</td>
+                        <td>{{ s.dias_habiles }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="obtenerColorEstado(s.estado)">
+                                {{ obtenerTextoEstado(s.estado) }}
+                            </span>
+                        </td>
+                        <td class="text-end" *ngIf="vista === 'por_aprobar'">
+                            <button class="btn btn-outline-primary btn-sm me-2"
+                                [routerLink]="['/solicitudes', s.id_solicitud]">
+                                Ver
+                            </button>
+                            <ng-container *ngIf="sesion.esJefe() && s.estado === 'pendiente_jefe'">
+                                <button class="btn btn-success btn-sm me-2" (click)="aprobarJefe(s, 'Aprobar')">
+                                    Aprobar
+                                </button>
+                                <button class="btn btn-danger btn-sm" (click)="aprobarJefe(s, 'Rechazar')">
+                                    Rechazar
+                                </button>
+                            </ng-container>
+                            <ng-container *ngIf="sesion.esRRHH() && s.estado === 'pendiente_rrhh'">
+                                <button class="btn btn-success btn-sm me-2" (click)="decidirRRHH(s, 'Confirmar')">
+                                    Confirmar
+                                </button>
+                                <button class="btn btn-danger btn-sm" (click)="decidirRRHH(s, 'Rechazar')">
+                                    Rechazar
+                                </button>
+                            </ng-container>
+                        </td>
+                    </tr>
+                    <tr *ngIf="solicitudes.length === 0">
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No hay solicitudes registradas.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

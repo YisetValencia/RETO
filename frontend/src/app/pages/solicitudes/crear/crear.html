@@ -1,0 +1,72 @@
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Nueva Solicitud</h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger" *ngIf="error">
+                {{ error }}
+            </div>
+            <div class="text-muted mb-3" *ngIf="cargando">
+                Guardando...
+            </div>
+            <form [formGroup]="formulario" (ngSubmit)="guardar()">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Tipo de Solicitud
+                        </label>
+                        <select class="form-select" formControlName="tipo">
+                            <option value="">
+                                Seleccione
+                            </option>
+                            <option value="vacaciones">
+                                Vacaciones
+                            </option>
+                            <option value="personal">
+                                Personal
+                            </option>
+                            <option value="otro">
+                                Otro
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">
+                            Fecha Inicio
+                        </label>
+                        <input type="date" class="form-control" formControlName="fecha_inicio">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">
+                            Fecha Fin
+                        </label>
+                        <input type="date" class="form-control" formControlName="fecha_fin">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">
+                            Días hábiles
+                        </label>
+                        <input class="form-control" [value]="diasHabiles" readonly>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label">
+                            Motivo
+                        </label>
+                        <textarea rows="5" class="form-control" formControlName="motivo">
+                        </textarea>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-secondary" (click)="cancelar()">
+                        Cancelar
+                    </button>
+                    <button class="btn btn-success" type="submit" [disabled]="formulario.invalid || cargando">
+                        Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

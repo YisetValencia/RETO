@@ -1,0 +1,87 @@
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Detalle de solicitud</h2>
+        <a routerLink="/solicitudes" class="btn btn-outline-secondary">Volver</a>
+    </div>
+    <div *ngIf="cargando" class="text-muted">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="error">{{error}}</div>
+    <div class="row g-4" *ngIf="solicitud && !cargando">
+        <div class="col-md-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Información</span>
+                    <span class="badge" [ngClass]="claseEstado(solicitud.estado)">
+                        {{solicitud.estado.replace('_', ' ')}}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Solicitante</dt>
+                        <dd class="col-sm-8">{{solicitante?.nombre || solicitud.id_usuario}}</dd>
+                        <dt class="col-sm-4">Tipo</dt>
+                        <dd class="col-sm-8 text-capitalize">{{solicitud.tipo}}</dd>
+                        <dt class="col-sm-4">Fecha inicio</dt>
+                        <dd class="col-sm-8">{{solicitud.fecha_inicio}}</dd>
+                        <dt class="col-sm-4">Fecha fin</dt>
+                        <dd class="col-sm-8">{{solicitud.fecha_fin}}</dd>
+                        <dt class="col-sm-4">Días hábiles</dt>
+                        <dd class="col-sm-8">{{solicitud.dias_habiles}}</dd>
+                        <dt class="col-sm-4">Motivo</dt>
+                        <dd class="col-sm-8">{{solicitud.motivo || '—'}}</dd>
+                        <dt class="col-sm-4" *ngIf="solicitud.comentario_jefe">Comentario del jefe</dt>
+                        <dd class="col-sm-8" *ngIf="solicitud.comentario_jefe">{{solicitud.comentario_jefe}}</dd>
+                        <dt class="col-sm-4" *ngIf="solicitud.comentario_rrhh">Comentario de RRHH</dt>
+                        <dd class="col-sm-8" *ngIf="solicitud.comentario_rrhh">{{solicitud.comentario_rrhh}}</dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="card shadow-sm" *ngIf="puedeDecidirJefe()">
+                <div class="card-header">Decisión del jefe</div>
+                <div class="card-body">
+                    <textarea class="form-control mb-3" rows="2" placeholder="Comentario (opcional)"
+                        [(ngModel)]="comentarioJefe" name="comentarioJefe">
+                    </textarea>
+                    <button class="btn btn-success me-2" [disabled]="procesando" (click)="decidirJefe('Aprobar')">
+                        Aprobar
+                    </button>
+
+                    <button class="btn btn-danger" [disabled]="procesando" (click)="decidirJefe('Rechazar')">
+                        Rechazar
+                    </button>
+                </div>
+            </div>
+            <div class="card shadow-sm" *ngIf="puedeDecidirRRHH()">
+                <div class="card-header">Decisión de RRHH</div>
+                <div class="card-body">
+                    <textarea class="form-control mb-3" rows="2" placeholder="Comentario (opcional)"
+                        [(ngModel)]="comentarioRRHH" name="comentarioRRHH">
+                    </textarea>
+                    <button class="btn btn-success me-2" [disabled]="procesando" (click)="decidirRRHH('Confirmar')">
+                        Confirmar
+                    </button>
+                    <button class="btn btn-danger" [disabled]="procesando" (click)="decidirRRHH('Rechazar')">
+                        Rechazar
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header">Historial</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" *ngFor="let h of historial">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-capitalize">{{h.estado_nuevo.replace('_', ' ')}}</strong>
+                            <small class="text-muted">{{h.fecha_creacion | date:'short'}}</small>
+                        </div>
+                        <div class="small text-muted">Por: {{nombreUsuario(h.id_actor)}}</div>
+                        <div class="small" *ngIf="h.comentario">{{h.comentario}}</div>
+                    </li>
+                    <li class="list-group-item text-muted" *ngIf="historial.length === 0">
+                        Sin movimientos registrados.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

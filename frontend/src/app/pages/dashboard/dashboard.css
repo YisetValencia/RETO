@@ -1,0 +1,9 @@
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.card h2{
+    font-weight:bold;
+    color:#0d6efd;
+}

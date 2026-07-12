@@ -1,0 +1,40 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Festivos</h3>
+        <button type="button" class="btn btn-primary" routerLink="/festivos/crear">
+            Nuevo Festivo
+        </button>
+    </div>
+    <div class="alert alert-danger" *ngIf="error">{{error}}</div>
+    <div class="text-muted" *ngIf="cargando">Cargando...</div>
+    <div class="card shadow-sm" *ngIf="!cargando">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Creado por</th>
+                        <th>Fecha creación</th>
+                        <th *ngIf="sesion.esRRHH()"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let u of festivo">
+                        <td>{{u.fecha}}</td>
+                        <td>{{u.descripcion}}</td>
+                        <td>{{ nombreUsuario(u.id_usuario_crea) }}</td>
+                        <td>{{u.fecha_creacion}}</td>
+                        <td class="text-end" *ngIf="sesion.esRRHH()">
+                        </td>
+                    </tr>
+                    <tr *ngIf="festivo.length === 0">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No hay festivos registrados.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

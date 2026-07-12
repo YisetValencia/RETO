@@ -1,0 +1,85 @@
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Crear Usuario</h4>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="formulario" (ngSubmit)="guardar()">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Nombre
+                        </label>
+                        <input type="text" class="form-control" formControlName="nombre">
+                        <div class="text-danger mt-1"
+                            *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+                            El nombre es obligatorio.
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Correo electrónico
+                        </label>
+                        <input type="email" class="form-control" formControlName="email">
+                        <div class="text-danger mt-1"
+                            *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+                            Correo inválido.
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Rol
+                        </label>
+                        <select class="form-select" formControlName="rol">
+                            <option value="Empleado">
+                                Empleado
+                            </option>
+                            <option value="Jefe">
+                                Jefe
+                            </option>
+                            <option value="RRHH">
+                                RRHH
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Jefe asignado
+                        </label>
+                        <select class="form-select" formControlName="id_jefe">
+                            <option value="">Sin jefe asignado</option>
+                            <option *ngFor="let j of jefes" [value]="j.id_usuario">
+                                {{ j.nombre }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Fecha de ingreso
+                        </label>
+                        <input type="date" class="form-control" formControlName="fecha_ingreso">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Estado
+                        </label>
+                        <select class="form-select" formControlName="activo">
+                            <option [ngValue]="true">
+                                Activo
+                            </option>
+                            <option [ngValue]="false">
+                                Inactivo
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success" [disabled]="formulario.invalid">
+                        Guardar Usuario
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
