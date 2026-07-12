@@ -48,19 +48,19 @@ def seed_users():
             rrhh = Usuario(
                 nombre="RRHH Admin",
                 email="rrhh@example.com",
-                rol="rrhh",
+                rol="RRHH",
                 fecha_ingreso=date(2022, 1, 1),
             )
             jefe = Usuario(
                 nombre="Jefe Pablo",
                 email="jefe@example.com",
-                rol="jefe",
+                rol="Jefe",
                 fecha_ingreso=date(2022, 6, 1),
             )
             empleado = Usuario(
                 nombre="Empleado Ana",
                 email="ana@example.com",
-                rol="empleado",
+                rol="Empleado",
                 fecha_ingreso=date(2023, 1, 15),
                 id_jefe=jefe.id_usuario,
             )
